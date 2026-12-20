@@ -1,236 +1,116 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Noah Temeharo, développeur web et mobile</title>
-<meta name="description" content="Étudiant en L3 informatique à Tahiti. Je conçois et je développe des applications web et mobiles. Je cherche un stage du 5 avril au 21 mai 2027.">
-<meta property="og:title" content="Noah Temeharo, développeur web et mobile">
-<meta property="og:description" content="Feuillet, Grynd, Wyck et lockshuffle : mes projets, et un stage recherché du 5 avril au 21 mai 2027.">
-<meta property="og:image" content="https://xbrimee.github.io/img/apercu-partage.jpg">
+<title>Noah Temeharo, web and mobile developer</title>
+<meta name="description" content="Computer science student in Tahiti. I build web and mobile apps. Looking for an internship from April 5 to May 21, 2027.">
+<meta property="og:title" content="Noah Temeharo, web and mobile developer">
+<meta property="og:description" content="Looking for an internship from April 5 to May 21, 2027.">
+<meta property="og:image" content="https://xbrimee.github.io/share.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#b9c3bc">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="polices/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="polices/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/expanded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/gothic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<header class="barre">
-  <a href="#haut">Noah Temeharo</a>
-  <nav aria-label="Sections">
-    <a href="#feuillet">Projets</a>
-    <a href="#apropos">À propos</a>
-    <a href="#contact">Contact</a>
+<header>
+  <div class="music">
+    <button type="button" data-play><span data-state>Play</span><svg viewBox="0 0 64 20" aria-hidden="true"><path d="M0 10H64"/></svg></button>
+    <button type="button" data-open aria-expanded="false" aria-controls="room">Cowboys and Angels</button>
+  </div>
+  <nav aria-label="Main" data-label="main">
+    <button type="button" data-motion hidden>Animate</button>
+    <a href="#feuillet" data-t="work">Work</a>
+    <a href="https://github.com/xbrimee">GitHub</a>
+    <a href="#contact" data-t="contact">Contact</a>
+    <div role="group" aria-label="Language" data-label="language"><button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-lang="fr" aria-pressed="false" aria-label="Français" lang="fr">FR</button></div>
   </nav>
-  <span class="heure" data-heure>Tahiti</span>
 </header>
 
-<main id="haut">
-
-  <!-- Le ticket : tout le portfolio en un coup d'œil -->
-  <section class="comptoir" aria-label="Présentation">
-    <div class="ticket">
-      <div class="papier imprime">
-        <div class="centre">
-          <span class="doux">Huahine, Polynésie française</span>
-          <h1>Noah Temeharo</h1>
-          <span>Développeur web et mobile</span>
-        </div>
-        <hr>
-        <div class="ligne"><span>Ticket 2027</span><span class="pts"></span><span data-date>14/12/2026</span></div>
-        <hr>
-        <ul class="articles">
-          <li><a href="#feuillet"><span class="ligne"><span class="nomp">Feuillet</span><span class="pts"></span><span>React</span></span><small>Librairie en ligne, en équipe</small></a></li>
-          <li><a href="#grynd"><span class="ligne"><span class="nomp">Grynd</span><span class="pts"></span><span>Java</span></span><small>Musculation, sans connexion</small></a></li>
-          <li><a href="#wyck"><span class="ligne"><span class="nomp">Wyck</span><span class="pts"></span><span>Python</span></span><small>Bot de trading en argent fictif</small></a></li>
-          <li><a href="#lockshuffle"><span class="ligne"><span class="nomp">lockshuffle</span><span class="pts"></span><span>PowerShell</span></span><small>Un fond d’écran par jour</small></a></li>
-        </ul>
-        <hr>
-        <div class="ligne"><span>Projets</span><span class="pts"></span><span>4</span></div>
-        <div class="ligne"><span>Testés</span><span class="pts"></span><span>4 sur 4</span></div>
-        <hr class="double">
-        <div class="doux">À régler</div>
-        <div class="regler">Un stage du 5&nbsp;avril au 21&nbsp;mai&nbsp;2027</div>
-        <hr class="double">
-        <div class="actions">
-          <a class="bouton plein" href="mailto:noahtemeharo@gmail.com">M’écrire</a>
-          <a class="bouton creux" href="CV_Noah_Temeharo.pdf">Mon CV</a>
-        </div>
-        <a class="codebarre" href="https://github.com/xbrimee" aria-label="Mon GitHub"><svg data-codebarre viewBox="0 0 240 54" preserveAspectRatio="none" aria-hidden="true"></svg></a>
-        <div class="centre doux">github.com/xbrimee</div>
-        <div class="centre merci">Merci de votre visite</div>
-      </div>
+<div id="room" hidden>
+  <section aria-labelledby="room-t">
+    <h2 class="song" id="room-t" data-aura="midnight">Cowboys and Angels</h2>
+    <div class="row">
+      <p class="lead">George Michael, 1990</p>
+      <p><a href="https://www.youtube.com/watch?v=Ve-rxwKuqtI&amp;t=151s" target="_blank" rel="noopener" data-whole data-t="whole">My favourite part, on YouTube</a></p>
     </div>
-    <p class="aide">Choisissez un article pour voir le projet.</p>
+  </section>
+</div>
+
+<main>
+  <section id="top" aria-labelledby="top-t">
+    <h1 id="top-t" data-aura="midnight">Noah Temeharo</h1>
+    <div class="row">
+      <p class="lead" data-t="who">Web and mobile developer from Huahine, a small island in French Polynesia.</p>
+      <p class="lead" data-t="want">Looking for an internship, April&nbsp;5 to May&nbsp;21,&nbsp;2027.</p>
+      <p class="soft" data-t="study">Third-year computer science student at the University of French Polynesia.</p>
+    </div>
   </section>
 
-  <div class="feuille">
-
-    <article class="projet" id="feuillet" aria-labelledby="t-feuillet">
-      <div class="ligne meta"><span>Article 1</span><span class="pts"></span><span>Application web, 2026</span></div>
-      <h2 class="titre" id="t-feuillet">Feuillet</h2>
-      <div class="entete">
-        <p class="resume">Une librairie en ligne et l’outil de gestion qui va avec. J’ai construit tout le front-end, de la vitrine au back-office du libraire.</p>
-        <dl class="details">
-          <div class="ligne"><dt>Rôle</dt><dd>Front-end, en équipe de trois</dd></div>
-          <div class="ligne"><dt>Technologies</dt><dd>React, TypeScript, Express, MongoDB</dd></div>
-          <div class="ligne"><dt>Tests</dt><dd>Vitest, Playwright, trois chaînes de CI</dd></div>
-          <div class="ligne"><dt>Code</dt><dd><a href="https://github.com/hunixcode/feuillet">hunixcode/feuillet</a></dd></div>
-        </dl>
-      </div>
-      <figure>
-        <img class="ecran" src="img/feuillet-accueil.jpg" width="1440" height="900" loading="lazy" alt="Page d’accueil de Feuillet : une grande photo d’un livre ouvert et le nom Feuillet en très grand.">
-      </figure>
-      <div class="duo">
-        <figure>
-          <img class="ecran" src="img/feuillet-tableau.jpg" width="1440" height="900" loading="lazy" alt="Tableau de bord du libraire : ventes de la semaine et livres à recommander.">
-          <figcaption>Le tableau de bord du libraire</figcaption>
-        </figure>
-        <figure>
-          <img class="ecran" src="img/feuillet-stock.jpg" width="1440" height="900" loading="lazy" alt="Écran du stock : inventaire, corrections et articles défectueux.">
-          <figcaption>Le stock et ses mouvements</figcaption>
-        </figure>
-      </div>
-    </article>
-
-    <article class="projet" id="grynd" aria-labelledby="t-grynd">
-      <div class="ligne meta"><span>Article 2</span><span class="pts"></span><span>Application Android, 2026</span></div>
-      <h2 class="titre" id="t-grynd">Grynd</h2>
-      <div class="entete">
-        <p class="resume">Une application de musculation qui marche sans connexion. Chaque série est notée, et un record battu s’affiche pendant la séance.</p>
-        <dl class="details">
-          <div class="ligne"><dt>Rôle</dt><dd>En binôme, 106 commits sur 193</dd></div>
-          <div class="ligne"><dt>Technologies</dt><dd>Java, Android SDK, SQLite</dd></div>
-          <div class="ligne"><dt>Tests</dt><dd>JUnit, Espresso, CI</dd></div>
-        </dl>
-      </div>
-      <div class="telephones">
-        <figure><img src="img/grynd-seance.jpg" width="540" height="1200" loading="lazy" alt="Séance en cours : séries, charges et répétitions."><figcaption>La séance en direct</figcaption></figure>
-        <figure><img src="img/grynd-record.jpg" width="540" height="1200" loading="lazy" alt="Bandeau annonçant un nouveau record pendant la séance."><figcaption>Un record battu</figcaption></figure>
-        <figure><img src="img/grynd-progression.jpg" width="540" height="1200" loading="lazy" alt="Courbe de progression d’un exercice et records personnels."><figcaption>La progression</figcaption></figure>
-        <figure><img src="img/grynd-clair.jpg" width="540" height="1200" loading="lazy" alt="Accueil de l’application en thème clair, avec les séances de la semaine."><figcaption>Le thème clair</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="projet" id="wyck" aria-labelledby="t-wyck">
-      <div class="ligne meta"><span>Article 3</span><span class="pts"></span><span>Bot Python, 2026</span></div>
-      <h2 class="titre" id="t-wyck">Wyck</h2>
-      <div class="entete">
-        <p class="resume">Un bot de trading en argent fictif, testé sérieusement avant d’être lancé. Chaque matin, il décide seul et m’envoie un résumé sur mon téléphone.</p>
-        <dl class="details">
-          <div class="ligne"><dt>Méthode</dt><dd>Tendance sur plusieurs horizons</dd></div>
-          <div class="ligne"><dt>Validation</dt><dd>Walk-forward, Sharpe dégonflé, bootstrap</dd></div>
-          <div class="ligne"><dt>Tests</dt><dd>unittest, GitHub Actions</dd></div>
-          <div class="ligne"><dt>Sur 7 ans</dt><dd>+44&nbsp;% par an</dd></div>
-          <div class="ligne"><dt>Pire baisse</dt><dd>−54&nbsp;%, contre −77&nbsp;% pour le Bitcoin</dd></div>
-          <div class="ligne"><dt>Code</dt><dd><a href="https://github.com/xbrimee/Wyck">xbrimee/Wyck</a></dd></div>
-        </dl>
-      </div>
-      <figure class="panneau-courbe">
-        <figcaption class="titre-courbe">Ce que seraient devenus 1&nbsp;000&nbsp;$ placés en septembre 2019</figcaption>
-        <div id="courbe" class="courbe-boite"></div>
-        <script type="application/json" id="donnees-wyck">{"t": [1567900800000, 1568505600000, 1569110400000, 1569715200000, 1570320000000, 1570924800000, 1571529600000, 1572134400000, 1572739200000, 1573344000000, 1573948800000, 1574553600000, 1575158400000, 1575763200000, 1576368000000, 1576972800000, 1577577600000, 1578182400000, 1578787200000, 1579392000000, 1579996800000, 1580601600000, 1581206400000, 1581811200000, 1582416000000, 1583020800000, 1583625600000, 1584230400000, 1584835200000, 1585440000000, 1586044800000, 1586649600000, 1587254400000, 1587859200000, 1588464000000, 1589068800000, 1589673600000, 1590278400000, 1590883200000, 1591488000000, 1592092800000, 1592697600000, 1593302400000, 1593907200000, 1594512000000, 1595116800000, 1595721600000, 1596326400000, 1596931200000, 1597536000000, 1598140800000, 1598745600000, 1599350400000, 1599955200000, 1600560000000, 1601164800000, 1601769600000, 1602374400000, 1602979200000, 1603584000000, 1604188800000, 1604793600000, 1605398400000, 1606003200000, 1606608000000, 1607212800000, 1607817600000, 1608422400000, 1609027200000, 1609632000000, 1610236800000, 1610841600000, 1611446400000, 1612051200000, 1612656000000, 1613260800000, 1613865600000, 1614470400000, 1615075200000, 1615680000000, 1616284800000, 1616889600000, 1617494400000, 1618099200000, 1618704000000, 1619308800000, 1619913600000, 1620518400000, 1621123200000, 1621728000000, 1622332800000, 1622937600000, 1623542400000, 1624147200000, 1624752000000, 1625356800000, 1625961600000, 1626566400000, 1627171200000, 1627776000000, 1628380800000, 1628985600000, 1629590400000, 1630195200000, 1630800000000, 1631404800000, 1632009600000, 1632614400000, 1633219200000, 1633824000000, 1634428800000, 1635033600000, 1635638400000, 1636243200000, 1636848000000, 1637452800000, 1638057600000, 1638662400000, 1639267200000, 1639872000000, 1640476800000, 1641081600000, 1641686400000, 1642291200000, 1642896000000, 1643500800000, 1644105600000, 1644710400000, 1645315200000, 1645920000000, 1646524800000, 1647129600000, 1647734400000, 1648339200000, 1648944000000, 1649548800000, 1650153600000, 1650758400000, 1651363200000, 1651968000000, 1652572800000, 1653177600000, 1653782400000, 1654387200000, 1654992000000, 1655596800000, 1656201600000, 1656806400000, 1657411200000, 1658016000000, 1658620800000, 1659225600000, 1659830400000, 1660435200000, 1661040000000, 1661644800000, 1662249600000, 1662854400000, 1663459200000, 1664064000000, 1664668800000, 1665273600000, 1665878400000, 1666483200000, 1667088000000, 1667692800000, 1668297600000, 1668902400000, 1669507200000, 1670112000000, 1670716800000, 1671321600000, 1671926400000, 1672531200000, 1673136000000, 1673740800000, 1674345600000, 1674950400000, 1675555200000, 1676160000000, 1676764800000, 1677369600000, 1677974400000, 1678579200000, 1679184000000, 1679788800000, 1680393600000, 1680998400000, 1681603200000, 1682208000000, 1682812800000, 1683417600000, 1684022400000, 1684627200000, 1685232000000, 1685836800000, 1686441600000, 1687046400000, 1687651200000, 1688256000000, 1688860800000, 1689465600000, 1690070400000, 1690675200000, 1691280000000, 1691884800000, 1692489600000, 1693094400000, 1693699200000, 1694304000000, 1694908800000, 1695513600000, 1696118400000, 1696723200000, 1697328000000, 1697932800000, 1698537600000, 1699142400000, 1699747200000, 1700352000000, 1700956800000, 1701561600000, 1702166400000, 1702771200000, 1703376000000, 1703980800000, 1704585600000, 1705190400000, 1705795200000, 1706400000000, 1707004800000, 1707609600000, 1708214400000, 1708819200000, 1709424000000, 1710028800000, 1710633600000, 1711238400000, 1711843200000, 1712448000000, 1713052800000, 1713657600000, 1714262400000, 1714867200000, 1715472000000, 1716076800000, 1716681600000, 1717286400000, 1717891200000, 1718496000000, 1719100800000, 1719705600000, 1720310400000, 1720915200000, 1721520000000, 1722124800000, 1722729600000, 1723334400000, 1723939200000, 1724544000000, 1725148800000, 1725753600000, 1726358400000, 1726963200000, 1727568000000, 1728172800000, 1728777600000, 1729382400000, 1729987200000, 1730592000000, 1731196800000, 1731801600000, 1732406400000, 1733011200000, 1733616000000, 1734220800000, 1734825600000, 1735430400000, 1736035200000, 1736640000000, 1737244800000, 1737849600000, 1738454400000, 1739059200000, 1739664000000, 1740268800000, 1740873600000, 1741478400000, 1742083200000, 1742688000000, 1743292800000, 1743897600000, 1744502400000, 1745107200000, 1745712000000, 1746316800000, 1746921600000, 1747526400000, 1748131200000, 1748736000000, 1749340800000, 1749945600000, 1750550400000, 1751155200000, 1751760000000, 1752364800000, 1752969600000, 1753574400000, 1754179200000, 1754784000000, 1755388800000, 1755993600000, 1756598400000, 1757203200000, 1757808000000, 1758412800000, 1759017600000, 1759622400000, 1760227200000, 1760832000000, 1761436800000, 1762041600000, 1762646400000, 1763251200000, 1763856000000, 1764460800000, 1765065600000, 1765670400000, 1766275200000, 1766880000000, 1767484800000, 1768089600000, 1768694400000, 1769299200000, 1769904000000, 1770508800000, 1771113600000, 1771718400000, 1772323200000, 1772928000000, 1773532800000, 1774137600000, 1774742400000, 1775347200000, 1775952000000, 1776556800000, 1777161600000, 1777766400000, 1778371200000, 1778976000000, 1779580800000, 1780185600000, 1780790400000, 1781395200000, 1782000000000, 1782604800000, 1783209600000, 1783814400000, 1784419200000, 1785024000000, 1785628800000, 1786233600000, 1786838400000, 1787443200000, 1788048000000, 1788652800000, 1789257600000, 1789862400000, 1790467200000, 1791072000000, 1791676800000, 1792281600000, 1792886400000, 1793491200000, 1794096000000, 1794700800000, 1795305600000, 1795910400000, 1796515200000, 1797120000000], "wyck": [1000.0, 983.5, 994.9, 857.1, 893.5, 952.0, 944.5, 990.7, 980.0, 979.5, 963.5, 802.9, 822.1, 799.6, 787.2, 781.7, 769.8, 756.1, 837.5, 927.6, 939.4, 1025.8, 1104.5, 1132.6, 1137.6, 1024.0, 998.1, 796.6, 775.3, 778.2, 784.2, 825.5, 839.6, 863.5, 881.2, 864.0, 878.9, 863.6, 931.7, 961.8, 924.1, 928.1, 927.8, 955.5, 1148.3, 1162.0, 1242.8, 1326.7, 1432.5, 1573.2, 1436.1, 1490.4, 1412.9, 1475.3, 1427.7, 1418.0, 1419.3, 1449.1, 1463.2, 1531.7, 1527.5, 1627.1, 1648.0, 2041.4, 2011.5, 2047.5, 1992.6, 2177.3, 2222.9, 2603.3, 2886.0, 2905.8, 2851.2, 2825.9, 3343.3, 3861.5, 4370.1, 4063.8, 4175.3, 4221.5, 4247.0, 4225.8, 4694.4, 4860.0, 5752.7, 5765.8, 6345.2, 7503.6, 7419.0, 5943.3, 6209.0, 6499.7, 6366.2, 6222.9, 6072.9, 6209.7, 6110.6, 5960.3, 6033.7, 6252.9, 6536.2, 7451.9, 8137.5, 8517.9, 9171.3, 9060.3, 8885.5, 8385.5, 8842.5, 8610.7, 9062.3, 9333.4, 9339.8, 10105.1, 10127.7, 9863.7, 9563.7, 9102.9, 9028.0, 9010.1, 9197.0, 8916.0, 8259.4, 8341.3, 6836.2, 6836.0, 7382.9, 7267.3, 7016.2, 6897.2, 6941.3, 6839.8, 7274.8, 7614.8, 7829.9, 7191.4, 6889.2, 6679.7, 6468.5, 6587.8, 6225.0, 6338.0, 6338.5, 6274.3, 5931.2, 5103.4, 5089.3, 5096.4, 5086.2, 5181.9, 5423.2, 5633.1, 5770.0, 5891.8, 5506.9, 5204.9, 5343.5, 5584.5, 5208.2, 5448.3, 5277.0, 5429.1, 5114.8, 5106.6, 5799.2, 6014.5, 5098.7, 5090.2, 5315.5, 5305.8, 5224.5, 4947.9, 5023.6, 5009.6, 5182.3, 5637.9, 5777.4, 6053.0, 5934.9, 5661.2, 6027.9, 5871.7, 5640.8, 5338.3, 5952.5, 5880.7, 5957.0, 5938.4, 6233.9, 5693.3, 5763.1, 5622.4, 5438.9, 5672.2, 5863.8, 6060.7, 5535.5, 5421.2, 5967.9, 6252.8, 5971.7, 6245.3, 6199.6, 6062.0, 5867.0, 5937.4, 5553.9, 5557.4, 5491.6, 5528.9, 5634.1, 5647.9, 6224.0, 6054.1, 5860.9, 6670.5, 7242.4, 7977.8, 9057.6, 8895.0, 8763.0, 8979.5, 10300.0, 10115.8, 11346.0, 10896.3, 10518.7, 10613.7, 10259.7, 10247.6, 10639.7, 11474.4, 12056.7, 12366.8, 13730.8, 14782.7, 15399.4, 14736.9, 15159.8, 14778.4, 13868.5, 13809.4, 13734.3, 13700.6, 13566.5, 13701.4, 13966.6, 13895.2, 14163.3, 13476.4, 12849.6, 13245.7, 11970.1, 12878.2, 13410.3, 13518.9, 11672.9, 11609.1, 11905.9, 13155.1, 12048.4, 11842.0, 12162.1, 12558.9, 12876.9, 12143.6, 12381.0, 13153.1, 13336.8, 13198.1, 16020.6, 18449.7, 21067.0, 22261.2, 26018.0, 25592.4, 23422.7, 23043.3, 24681.6, 24028.5, 24950.2, 24576.6, 22772.9, 22317.0, 23042.4, 23016.1, 23965.3, 21417.4, 21100.4, 21471.6, 20849.5, 19766.5, 21009.8, 20496.4, 21113.7, 20865.7, 22191.1, 22212.8, 22254.9, 21738.6, 22010.6, 21793.6, 20895.6, 22348.9, 22593.2, 25682.8, 27596.5, 28303.1, 26184.2, 28540.3, 29631.0, 30203.0, 28824.1, 28586.0, 29646.0, 30202.2, 28884.2, 30911.7, 29558.1, 28135.4, 28652.8, 27886.5, 26550.9, 25080.2, 23905.6, 24235.1, 24718.5, 23968.6, 24486.0, 24735.4, 25468.4, 25747.8, 26122.1, 24134.9, 21640.2, 19932.4, 20107.0, 20457.4, 19135.8, 19011.7, 19871.7, 19551.9, 19539.8, 19436.6, 19461.7, 20011.6, 20324.8, 20607.7, 21479.6, 20507.1, 20480.5, 21325.4, 18724.9, 18317.6, 18601.2, 18010.5, 19293.8, 18847.9, 18934.8, 19252.0, 18594.3, 18538.3, 18397.7, 21461.4, 21147.7, 22415.9, 21140.3, 22739.5, 23957.9, 24049.0, 22901.6, 21726.1, 21220.1, 19476.3, 18149.4, 16278.3, 15456.3, 15469.8, 14477.2, 14477.2], "btc": [1000.0, 990.9, 964.6, 773.7, 755.4, 795.9, 790.9, 916.6, 884.4, 869.4, 817.8, 664.0, 710.9, 722.3, 684.7, 721.5, 710.6, 707.8, 787.3, 837.0, 828.6, 897.5, 976.4, 953.9, 955.7, 820.6, 772.7, 515.7, 559.4, 565.7, 651.4, 664.0, 684.9, 739.9, 855.5, 839.0, 931.1, 838.8, 908.8, 937.5, 898.6, 894.0, 876.8, 872.3, 894.8, 885.8, 955.2, 1064.9, 1123.6, 1145.6, 1120.4, 1126.4, 986.5, 993.8, 1050.3, 1036.3, 1026.0, 1093.5, 1106.4, 1253.2, 1323.6, 1488.4, 1534.8, 1771.2, 1749.1, 1862.0, 1844.3, 2256.0, 2527.9, 3174.0, 3669.4, 3446.1, 3102.9, 3183.0, 3731.5, 4672.4, 5521.7, 4341.3, 4902.6, 5671.8, 5516.3, 5364.9, 5598.1, 5771.2, 5400.7, 4719.4, 5441.9, 5601.8, 4465.9, 3333.3, 3428.1, 3443.0, 3753.1, 3424.1, 3337.6, 3394.0, 3295.1, 3056.6, 3403.1, 3832.5, 4212.3, 4518.1, 4736.0, 4690.6, 4978.1, 4426.9, 4543.9, 4151.4, 4636.0, 5257.3, 5918.0, 5853.0, 5896.0, 6085.9, 6301.8, 5638.5, 5508.9, 4751.1, 4814.3, 4489.9, 4883.7, 4548.1, 4026.7, 4142.8, 3486.1, 3643.6, 4076.3, 4044.9, 3692.2, 3626.0, 3695.4, 3633.5, 3968.7, 4504.0, 4463.6, 4055.0, 3816.4, 3794.4, 3700.0, 3273.9, 3013.3, 2913.8, 2834.3, 2877.7, 2556.0, 1978.9, 2023.5, 1857.9, 2006.6, 2000.4, 2171.8, 2240.4, 2229.0, 2337.8, 2069.4, 1880.9, 1923.7, 2099.4, 1867.5, 1809.0, 1832.9, 1869.7, 1852.8, 1882.3, 1984.0, 2010.8, 1570.7, 1565.9, 1580.2, 1645.3, 1643.3, 1609.9, 1619.0, 1598.3, 1647.4, 2007.5, 2184.1, 2283.6, 2205.8, 2095.2, 2334.5, 2265.6, 2157.4, 2115.8, 2690.5, 2690.1, 2709.7, 2724.3, 2914.8, 2653.8, 2811.7, 2734.5, 2589.0, 2572.7, 2699.4, 2608.0, 2493.6, 2533.5, 2930.0, 2944.8, 2901.0, 2907.8, 2893.6, 2816.3, 2797.8, 2818.5, 2519.0, 2510.6, 2498.0, 2485.5, 2551.5, 2524.7, 2692.4, 2685.2, 2611.8, 2884.8, 3320.8, 3367.6, 3564.9, 3593.4, 3601.8, 3844.7, 4211.8, 3979.5, 4135.1, 4067.0, 4225.2, 4014.0, 3999.3, 4042.7, 4095.8, 4645.6, 5014.8, 4975.4, 6070.5, 6632.4, 6578.3, 6464.5, 6855.9, 6671.3, 6315.6, 6246.2, 6071.0, 6156.9, 5913.7, 6374.4, 6589.3, 6517.9, 6699.0, 6413.2, 6079.7, 6037.6, 5372.6, 5847.7, 6556.4, 6564.5, 5594.1, 5647.2, 5619.7, 6176.9, 5511.5, 5277.6, 5687.5, 6115.2, 6309.8, 6042.2, 6047.0, 6639.7, 6542.5, 6615.1, 7730.2, 8642.6, 9416.3, 9347.6, 9725.0, 10047.7, 9155.3, 9016.0, 9460.9, 9093.6, 9746.4, 9870.3, 9397.2, 9278.1, 9244.9, 9258.4, 9067.2, 7765.3, 7942.3, 8279.7, 7924.5, 7543.6, 8056.3, 8192.8, 9017.1, 9067.9, 10014.4, 10239.1, 10484.4, 10161.1, 10169.8, 10156.4, 9711.0, 10422.1, 10503.6, 11454.1, 11278.9, 11485.8, 10985.0, 11474.1, 11292.4, 10916.2, 10411.5, 10689.5, 11086.8, 11083.4, 10788.3, 11876.9, 11057.1, 10449.6, 11018.7, 10632.2, 10072.6, 9066.4, 8351.6, 8691.1, 8694.5, 8480.7, 8527.5, 8459.6, 8803.6, 8754.0, 9009.8, 8336.2, 7403.0, 6764.6, 6620.5, 6506.2, 6326.6, 6345.3, 7003.6, 6526.9, 6349.1, 6639.9, 6804.1, 7098.5, 7565.5, 7557.0, 7907.2, 7450.1, 7412.4, 7086.2, 6091.5, 6323.7, 6089.5, 5730.3, 6122.1, 6134.6, 6225.2, 6290.4, 6114.4, 6242.4, 6049.9, 7476.7, 7471.7, 7727.5, 7390.9, 7808.0, 8124.8, 8322.7, 8057.6, 7898.2, 7709.5, 7536.3, 7199.5, 6285.7, 5893.2, 5772.2, 4465.7, 4578.4], "fin": {"wyck": 14477, "btc": 4578}, "creux": {"wyck": 0.541, "btc": 0.766}}</script>
-      </figure>
-      <p class="note">Test hors échantillon de septembre 2019 à décembre 2026, frais compris, en argent fictif. Échelle logarithmique.</p>
-    </article>
-
-    <article class="projet" id="lockshuffle" aria-labelledby="t-lockshuffle">
-      <div class="ligne meta"><span>Article 4</span><span class="pts"></span><span>Outil Windows, 2026</span></div>
-      <h2 class="titre" id="t-lockshuffle">lockshuffle</h2>
-      <div class="entete">
-        <p class="resume">Un nouveau fond d’écran chaque jour sur Windows, pour le bureau et l’écran de verrouillage. Il s’installe en un double-clic, sans droits administrateur.</p>
-        <dl class="details">
-          <div class="ligne"><dt>Technologies</dt><dd>PowerShell, API Windows</dd></div>
-          <div class="ligne"><dt>Tests</dt><dd>Pester, GitHub Actions</dd></div>
-          <div class="ligne"><dt>Licence</dt><dd>Libre, MIT</dd></div>
-          <div class="ligne"><dt>Code</dt><dd><a href="https://github.com/xbrimee/lockshuffle">xbrimee/lockshuffle</a></dd></div>
-        </dl>
-      </div>
-      <figure>
-        <img class="ecran" src="img/lockshuffle-verrou.jpg" width="1440" height="900" loading="lazy" alt="Écran de verrouillage Windows avec l’image du jour de la NASA : une aurore vue depuis la Station spatiale internationale.">
-        <figcaption>L’écran de verrouillage avec l’image du jour de la NASA. Photo&nbsp;: NASA, Station spatiale internationale.</figcaption>
-      </figure>
-      <div class="sources">
-        <p>Une image par jour, jamais la même deux fois de suite. Quatre sources au choix&nbsp;:</p>
-        <dl class="details">
-          <div class="ligne"><dt>Vos photos</dt><dd>dans un ordre mélangé</dd></div>
-          <div class="ligne"><dt>Bing</dt><dd>la photo du jour, en 4K</dd></div>
-          <div class="ligne"><dt>Wikimedia Commons</dt><dd>sous licence libre</dd></div>
-          <div class="ligne"><dt>NASA</dt><dd>l’image astronomique du jour</dd></div>
-        </dl>
-      </div>
-    </article>
-
-    <section class="projet apropos" id="apropos" aria-labelledby="t-apropos">
-      <div class="ligne meta"><span>À propos</span><span class="pts"></span><span>Huahine, Tahiti</span></div>
-      <h2 class="titre" id="t-apropos">Moi</h2>
-      <div class="entete">
-        <p class="resume">Je viens de Huahine et j’étudie à Tahiti. J’aime les interfaces simples, le code testé et les projets qu’on finit.</p>
-        <dl class="details">
-          <div class="ligne"><dt>Formation</dt><dd>L3 informatique, UPF, 2026–2027</dd></div>
-          <div class="ligne"><dt>Web</dt><dd>TypeScript, React, Node.js, Express, MongoDB</dd></div>
-          <div class="ligne"><dt>Mobile</dt><dd>Java, Android, SQLite</dd></div>
-          <div class="ligne"><dt>Outils</dt><dd>Python, Docker, GitHub Actions</dd></div>
-          <div class="ligne"><dt>Langues</dt><dd>Français, anglais B2</dd></div>
-        </dl>
-      </div>
-    </section>
-
-  </div>
-
-  <!-- Le double du ticket : le contact -->
-  <section class="comptoir fin" id="contact" aria-labelledby="t-contact">
-    <div class="appel">
-      <h2 id="t-contact">On en parle&nbsp;?</h2>
-      <p>Pour un stage du 5 avril au 21 mai 2027, ou pour un projet.</p>
+  <section id="feuillet" aria-labelledby="feuillet-t">
+    <figure class="duo" data-aura="paper"><button type="button"><img src="img/feuillet-accueil.jpg" width="1440" height="900" data-alt="feuilletAlt" alt="The home page of Feuillet: an open book in the sun, and the name of the shop in large letters."></button><button type="button"><img src="img/feuillet-mobile.jpg" width="780" height="1688" data-alt="feuilletAlt2" alt="The same page on a phone."></button></figure>
+    <div class="row">
+      <h2 id="feuillet-t">Feuillet</h2>
+      <div><p data-t="feuillet">An online bookshop, and the back office that runs it. We were three, and I built the whole front end.</p></div>
+      <div class="soft"><p data-t="feuilletTech">React, TypeScript, Express, MongoDB. Tested with Vitest and Playwright.</p><p><a href="https://github.com/hunixcode/feuillet" data-t="code">Code on GitHub</a></p></div>
     </div>
-    <div class="ticket double">
-      <div class="papier">
-        <div class="centre doux">Double client</div>
-        <hr>
-        <div class="ligne"><span>Mail</span><span class="pts"></span><a href="mailto:noahtemeharo@gmail.com">noahtemeharo@gmail.com</a></div>
-        <div class="ligne"><span>CV</span><span class="pts"></span><a href="CV_Noah_Temeharo.pdf">Télécharger le PDF</a></div>
-        <div class="ligne"><span>GitHub</span><span class="pts"></span><a href="https://github.com/xbrimee">xbrimee</a></div>
-        <hr>
-        <div class="actions">
-          <a class="bouton plein" href="mailto:noahtemeharo@gmail.com">M’écrire</a>
-        </div>
-        <div class="centre merci">À bientôt</div>
-      </div>
-    </div>
-    <footer class="pied">© 2026 Noah Temeharo</footer>
   </section>
 
+  <section id="grynd" aria-labelledby="grynd-t">
+    <figure class="phones" data-aura="iron"><button type="button"><img src="img/grynd-seance.jpg" width="540" height="1200" data-alt="gryndAlt1" alt="A workout in progress in Grynd, set by set." loading="lazy"></button><button type="button"><img src="img/grynd-record.jpg" width="540" height="1200" data-alt="gryndAlt2" alt="A new record, announced during the workout." loading="lazy"></button><button type="button"><img src="img/grynd-progression.jpg" width="540" height="1200" data-alt="gryndAlt3" alt="The progress curve of one exercise." loading="lazy"></button></figure>
+    <div class="row">
+      <h2 id="grynd-t">Grynd</h2>
+      <div><p data-t="grynd">A workout log for Android that works offline. Break a record and it tells you before your next set.</p></div>
+      <div class="soft"><p data-t="gryndTech">Java, Android SDK, SQLite. Tested with JUnit and Espresso. Built by two, 106 of the 193 commits are mine.</p></div>
+    </div>
+  </section>
+
+  <section id="wyck" aria-labelledby="wyck-t">
+    <figure class="chart" data-aura="signal"><svg viewBox="0 0 1000 560" role="img" data-label="wyckAlt" aria-label="Seven years of backtest: Wyck ends above Bitcoin, with smaller falls."><g fill="none" stroke-linejoin="round"><path pathLength="1" d="M28.0 433.3L30.2 434.3L32.3 437.3L34.5 462.2L36.7 464.9L38.8 459.0L41.0 459.7L43.2 443.1L45.4 447.1L47.5 449.1L49.7 456.0L51.9 479.5L54.0 471.8L56.2 470.0L58.4 476.0L60.5 470.1L62.7 471.8L64.9 472.3L67.0 460.2L69.2 453.3L71.4 454.5L73.5 445.5L75.7 436.0L77.9 438.6L80.1 438.4L82.2 455.6L84.4 462.4L86.6 508.0L88.7 498.8L90.9 497.6L93.1 481.6L95.2 479.5L97.4 476.0L99.6 467.3L101.7 450.9L103.9 453.1L106.1 441.3L108.2 453.1L110.4 444.1L112.6 440.5L114.8 445.3L116.9 445.9L119.1 448.1L121.3 448.7L123.4 445.8L125.6 446.9L127.8 438.4L129.9 426.2L132.1 420.1L134.3 417.9L136.4 420.4L138.6 419.8L140.8 434.8L142.9 434.0L145.1 427.7L147.3 429.2L149.5 430.4L151.6 423.2L153.8 421.8L156.0 407.8L158.1 401.6L160.3 388.4L162.5 384.9L164.6 368.7L166.8 370.2L169.0 363.1L171.1 364.2L173.3 341.4L175.5 328.6L177.7 302.9L179.8 286.5L182.0 293.6L184.2 305.5L186.3 302.6L188.5 284.6L190.7 259.3L192.8 240.4L195.0 267.6L197.2 253.8L199.3 237.4L201.5 240.5L203.7 243.7L205.8 238.9L208.0 235.4L210.2 242.9L212.4 258.1L214.5 242.0L216.7 238.8L218.9 264.4L221.0 297.4L223.2 294.2L225.4 293.7L227.5 284.0L229.7 294.3L231.9 297.2L234.0 295.3L236.2 298.7L238.4 307.2L240.5 295.0L242.7 281.6L244.9 271.0L247.1 263.0L249.2 257.7L251.4 258.8L253.6 252.1L255.7 265.3L257.9 262.4L260.1 272.6L262.2 260.1L264.4 245.9L266.6 232.6L268.7 233.8L270.9 233.0L273.1 229.4L275.3 225.5L277.4 238.0L279.6 240.7L281.8 257.4L283.9 255.9L286.1 263.8L288.3 254.3L290.4 262.3L292.6 276.0L294.8 272.8L296.9 292.3L299.1 287.3L301.3 274.7L303.4 275.5L305.6 285.8L307.8 287.9L310.0 285.7L312.1 287.6L314.3 277.7L316.5 263.4L318.6 264.4L320.8 275.3L323.0 282.1L325.1 282.7L327.3 285.6L329.5 299.4L331.6 308.8L333.8 312.6L336.0 315.7L338.1 314.0L340.3 327.3L342.5 356.2L344.7 353.7L346.8 363.3L349.0 354.7L351.2 355.0L353.3 345.7L355.5 342.2L357.7 342.8L359.8 337.4L362.0 351.2L364.2 362.0L366.3 359.4L368.5 349.6L370.7 362.8L372.8 366.4L375.0 364.9L377.2 362.6L379.4 363.7L381.5 361.9L383.7 355.9L385.9 354.4L388.0 382.3L390.2 382.6L392.4 381.6L394.5 377.1L396.7 377.2L398.9 379.5L401.0 378.9L403.2 380.3L405.4 376.9L407.6 354.6L409.7 345.1L411.9 340.1L414.1 344.0L416.2 349.8L418.4 337.6L420.6 341.0L422.7 346.5L424.9 348.7L427.1 321.6L429.2 321.6L431.4 320.7L433.6 320.1L435.7 312.5L437.9 323.1L440.1 316.6L442.3 319.7L444.4 325.9L446.6 326.6L448.8 321.2L450.9 325.1L453.1 330.1L455.3 328.3L457.4 311.9L459.6 311.4L461.8 313.0L463.9 312.8L466.1 313.3L468.3 316.4L470.4 317.1L472.6 316.3L474.8 329.0L477.0 329.4L479.1 329.9L481.3 330.5L483.5 327.5L485.6 328.7L487.8 321.5L490.0 321.8L492.1 324.9L494.3 313.7L496.5 297.8L498.6 296.2L500.8 289.8L503.0 288.9L505.2 288.6L507.3 281.3L509.5 271.0L511.7 277.4L513.8 273.0L516.0 274.9L518.2 270.6L520.3 276.4L522.5 276.8L524.7 275.6L526.8 274.1L529.0 259.9L531.2 251.3L533.3 252.2L535.5 229.7L537.7 219.7L539.9 220.6L542.0 222.6L544.2 216.0L546.4 219.1L548.5 225.2L550.7 226.5L552.9 229.7L555.0 228.1L557.2 232.7L559.4 224.2L561.5 220.5L563.7 221.7L565.9 218.6L568.0 223.5L570.2 229.5L572.4 230.3L574.6 243.5L576.7 233.9L578.9 221.0L581.1 220.9L583.2 238.9L585.4 237.9L587.6 238.4L589.7 227.7L591.9 240.6L594.1 245.5L596.2 237.1L598.4 228.9L600.6 225.3L602.7 230.2L604.9 230.1L607.1 219.6L609.3 221.3L611.4 220.0L613.6 202.4L615.8 189.8L617.9 180.2L620.1 181.0L622.3 176.5L624.4 172.8L626.6 183.3L628.8 185.1L630.9 179.6L633.1 184.1L635.3 176.3L637.5 174.8L639.6 180.4L641.8 181.8L644.0 182.2L646.1 182.1L648.3 184.4L650.5 201.9L652.6 199.4L654.8 194.7L657.0 199.6L659.1 205.2L661.3 197.8L663.5 195.9L665.6 185.1L667.8 184.4L670.0 173.2L672.2 170.7L674.3 168.0L676.5 171.6L678.7 171.5L680.8 171.6L683.0 176.7L685.2 168.7L687.3 167.8L689.5 158.1L691.7 159.8L693.8 157.7L696.0 162.8L698.2 157.9L700.3 159.7L702.5 163.5L704.7 168.8L706.9 165.8L709.0 161.7L711.2 161.8L713.4 164.8L715.5 154.0L717.7 162.0L719.9 168.4L722.0 162.4L724.2 166.5L726.4 172.6L728.5 184.4L730.7 193.7L732.9 189.2L735.1 189.2L737.2 192.0L739.4 191.4L741.6 192.3L743.7 187.8L745.9 188.4L748.1 185.1L750.2 193.9L752.4 207.3L754.6 217.5L756.7 219.9L758.9 221.9L761.1 225.0L763.2 224.7L765.4 213.6L767.6 221.5L769.8 224.6L771.9 219.6L774.1 216.8L776.3 212.1L778.4 204.9L780.6 205.0L782.8 199.9L784.9 206.6L787.1 207.2L789.3 212.2L791.4 229.3L793.6 225.1L795.8 229.4L797.9 236.2L800.1 228.8L802.3 228.5L804.5 226.9L806.6 225.7L808.8 228.9L811.0 226.6L813.1 230.1L815.3 206.2L817.5 206.3L819.6 202.5L821.8 207.5L824.0 201.3L826.1 196.8L828.3 194.1L830.5 197.7L832.6 200.0L834.8 202.7L837.0 205.3L839.2 210.5L841.3 225.8L843.5 233.1L845.7 235.4L847.8 264.4L850.0 261.5" stroke="#7b7b7b" stroke-width="2"/><path pathLength="1" d="M28.0 433.3L30.2 435.1L32.3 433.8L34.5 450.7L36.7 446.0L38.8 438.8L41.0 439.7L43.2 434.3L45.4 435.5L47.5 435.6L49.7 437.5L51.9 458.0L54.0 455.4L56.2 458.5L58.4 460.3L60.5 461.1L62.7 462.8L64.9 464.8L67.0 453.3L69.2 441.7L71.4 440.3L73.5 430.4L75.7 422.0L77.9 419.2L80.1 418.7L82.2 430.6L84.4 433.5L86.6 458.9L88.7 462.0L90.9 461.6L93.1 460.7L95.2 454.9L97.4 453.0L99.6 449.8L101.7 447.5L103.9 449.8L106.1 447.8L108.2 449.8L110.4 441.2L112.6 437.7L114.8 442.2L116.9 441.7L119.1 441.7L121.3 438.4L123.4 417.6L125.6 416.3L127.8 408.7L129.9 401.4L132.1 392.7L134.3 382.1L136.4 392.4L138.6 388.2L140.8 394.2L142.9 389.4L145.1 393.1L147.3 393.8L149.5 393.7L151.6 391.4L153.8 390.3L156.0 385.1L158.1 385.4L160.3 378.3L162.5 376.9L164.6 352.7L166.8 354.4L169.0 352.4L171.1 355.4L173.3 345.4L175.5 343.1L177.7 325.3L179.8 313.6L182.0 312.9L184.2 315.0L186.3 316.0L188.5 297.0L190.7 280.8L192.8 266.8L195.0 275.0L197.2 272.0L199.3 270.7L201.5 270.0L203.7 270.6L205.8 258.7L208.0 254.8L210.2 235.8L212.4 235.5L214.5 224.7L216.7 205.8L218.9 207.1L221.0 232.1L223.2 227.2L225.4 222.0L227.5 224.3L229.7 226.9L231.9 229.7L234.0 227.2L236.2 229.0L238.4 231.8L240.5 230.4L242.7 226.4L244.9 221.4L247.1 206.6L249.2 196.6L251.4 191.5L253.6 183.1L255.7 184.5L257.9 186.7L260.1 193.2L262.2 187.3L264.4 190.3L266.6 184.5L268.7 181.2L270.9 181.1L273.1 172.2L275.3 171.9L277.4 174.9L279.6 178.4L281.8 184.0L283.9 184.9L286.1 185.1L288.3 182.8L290.4 186.3L292.6 195.0L294.8 193.8L296.9 216.3L299.1 216.3L301.3 207.6L303.4 209.4L305.6 213.4L307.8 215.3L310.0 214.6L312.1 216.2L314.3 209.3L316.5 204.1L318.6 201.0L320.8 210.6L323.0 215.4L325.1 218.9L327.3 222.5L329.5 220.5L331.6 226.9L333.8 224.8L336.0 224.8L338.1 226.0L340.3 232.3L342.5 249.3L344.7 249.6L346.8 249.5L349.0 249.7L351.2 247.6L353.3 242.4L355.5 238.2L357.7 235.4L359.8 233.1L362.0 240.7L364.2 247.1L366.3 244.1L368.5 239.1L370.7 247.0L372.8 241.9L375.0 245.5L377.2 242.3L379.4 249.0L381.5 249.2L383.7 234.9L385.9 230.8L388.0 249.4L390.2 249.6L392.4 244.7L394.5 244.9L396.7 246.6L398.9 252.8L401.0 251.1L403.2 251.4L405.4 247.6L407.6 238.1L409.7 235.3L411.9 230.0L414.1 232.3L416.2 237.6L418.4 230.5L420.6 233.5L422.7 238.0L424.9 244.2L427.1 231.9L429.2 233.3L431.4 231.8L433.6 232.2L435.7 226.7L437.9 237.0L440.1 235.6L442.3 238.4L444.4 242.1L446.6 237.4L448.8 233.6L450.9 229.9L453.1 240.1L455.3 242.5L457.4 231.6L459.6 226.4L461.8 231.6L463.9 226.5L466.1 227.3L468.3 229.9L470.4 233.6L472.6 232.2L474.8 239.7L477.0 239.7L479.1 241.0L481.3 240.3L483.5 238.1L485.6 237.9L487.8 226.9L490.0 230.0L492.1 233.7L494.3 219.1L496.5 209.8L498.6 198.9L500.8 184.5L503.0 186.6L505.2 188.3L507.3 185.5L509.5 170.0L511.7 172.1L513.8 159.1L516.0 163.7L518.2 167.7L520.3 166.7L522.5 170.5L524.7 170.6L526.8 166.4L529.0 157.9L531.2 152.3L533.3 149.4L535.5 137.6L537.7 129.3L539.9 124.6L542.0 129.6L544.2 126.4L546.4 129.3L548.5 136.5L550.7 136.9L552.9 137.6L555.0 137.8L557.2 138.9L559.4 137.8L561.5 135.7L563.7 136.2L565.9 134.1L568.0 139.7L570.2 145.1L572.4 141.6L574.6 153.1L576.7 144.8L578.9 140.3L581.1 139.3L583.2 155.9L585.4 156.5L587.6 153.7L589.7 142.4L591.9 152.3L594.1 154.3L596.2 151.3L598.4 147.7L600.6 144.8L602.7 151.5L604.9 149.3L607.1 142.4L609.3 140.9L611.4 142.1L613.6 120.2L615.8 104.2L617.9 89.3L620.1 83.1L622.3 65.5L624.4 67.3L626.6 77.3L628.8 79.2L630.9 71.4L633.1 74.4L635.3 70.2L637.5 71.9L639.6 80.5L641.8 82.8L644.0 79.2L646.1 79.3L648.3 74.7L650.5 87.4L652.6 89.1L654.8 87.1L657.0 90.4L659.1 96.5L661.3 89.6L663.5 92.4L665.6 89.0L667.8 90.4L670.0 83.4L672.2 83.3L674.3 83.1L676.5 85.7L678.7 84.3L680.8 85.4L683.0 90.2L685.2 82.6L687.3 81.4L689.5 66.9L691.7 58.8L693.8 56.0L696.0 64.7L698.2 55.0L700.3 50.8L702.5 48.6L704.7 53.9L706.9 54.8L709.0 50.7L711.2 48.6L713.4 53.7L715.5 46.0L717.7 51.1L719.9 56.6L722.0 54.6L724.2 57.6L726.4 63.2L728.5 69.6L730.7 75.0L732.9 73.5L735.1 71.2L737.2 74.7L739.4 72.3L741.6 71.2L743.7 67.9L745.9 66.6L748.1 65.0L750.2 73.9L752.4 86.2L754.6 95.5L756.7 94.5L758.9 92.6L761.1 100.1L763.2 100.9L765.4 95.9L767.6 97.7L769.8 97.8L771.9 98.4L774.1 98.2L776.3 95.1L778.4 93.3L780.6 91.8L782.8 87.1L784.9 92.3L787.1 92.5L789.3 87.9L791.4 102.6L793.6 105.1L795.8 103.3L797.9 107.0L800.1 99.2L802.3 101.8L804.5 101.3L806.6 99.4L808.8 103.4L811.0 103.7L813.1 104.6L815.3 87.2L817.5 88.8L819.6 82.3L821.8 88.9L824.0 80.7L826.1 74.8L828.3 74.3L830.5 79.9L832.6 85.8L834.8 88.5L837.0 98.1L839.2 106.1L841.3 118.4L843.5 124.2L845.7 124.1L847.8 131.6L850.0 131.6" stroke="#fff" stroke-width="3.4"/></g><g fill="#8d8d8d" font-size="17" text-anchor="middle"><text x="65" y="540">2020</text><text x="178" y="540">2021</text><text x="290" y="540">2022</text><text x="403" y="540">2023</text><text x="518" y="540">2024</text><text x="631" y="540">2025</text><text x="744" y="540">2026</text></g><g font-size="24"><text x="864" y="139" fill="#fff">Wyck</text><text x="864" y="271" fill="#9a9a9a">Bitcoin</text></g></svg></figure>
+    <div class="row">
+      <h2 id="wyck-t">Wyck</h2>
+      <div><p data-t="wyck">A trading bot that plays with fake money and messages me every morning.</p><p data-t="wyck2">Over seven years of backtests it makes 44% a year. Its worst fall is 54%, against 77% for Bitcoin.</p></div>
+      <div class="soft"><p data-t="wyckTech">Python with no dependencies, GitHub Actions. Walk-forward tested.</p><p><a href="https://github.com/xbrimee/Wyck" data-t="code">Code on GitHub</a></p></div>
+    </div>
+  </section>
+
+  <section id="lockshuffle" aria-labelledby="lockshuffle-t">
+    <figure class="" data-aura="road"><button type="button"><img src="img/lockshuffle-verrou.jpg" width="1440" height="900" data-alt="lockAlt" alt="A Windows lock screen: a painting of a Porsche at night, above the lights of a city." loading="lazy"></button></figure>
+    <div class="row">
+      <h2 id="lockshuffle-t">lockshuffle</h2>
+      <div><p data-t="lock">A new Windows wallpaper every day, on the desktop and on the lock screen. It installs with a double-click.</p></div>
+      <div class="soft"><p data-t="lockTech">PowerShell, Windows API. Tested with Pester. Open source, MIT.</p><p><a href="https://github.com/xbrimee/lockshuffle" data-t="code">Code on GitHub</a></p></div>
+    </div>
+  </section>
+
+  <section id="chaze" aria-labelledby="chaze-t">
+    <figure class="orders" data-aura="fire"><svg viewBox="0 0 1000 300" role="img" data-label="chazeAlt" aria-label="Thirty orders for twenty meals: twenty filled dots, ten empty ones."><circle cx="50" cy="50" r="37" fill="#fff"/><circle cx="150" cy="50" r="37" fill="#fff"/><circle cx="250" cy="50" r="37" fill="#fff"/><circle cx="350" cy="50" r="37" fill="#fff"/><circle cx="450" cy="50" r="37" fill="#fff"/><circle cx="550" cy="50" r="37" fill="#fff"/><circle cx="650" cy="50" r="37" fill="#fff"/><circle cx="750" cy="50" r="37" fill="#fff"/><circle cx="850" cy="50" r="37" fill="#fff"/><circle cx="950" cy="50" r="37" fill="#fff"/><circle cx="50" cy="150" r="37" fill="#fff"/><circle cx="150" cy="150" r="37" fill="#fff"/><circle cx="250" cy="150" r="37" fill="#fff"/><circle cx="350" cy="150" r="37" fill="#fff"/><circle cx="450" cy="150" r="37" fill="#fff"/><circle cx="550" cy="150" r="37" fill="#fff"/><circle cx="650" cy="150" r="37" fill="#fff"/><circle cx="750" cy="150" r="37" fill="#fff"/><circle cx="850" cy="150" r="37" fill="#fff"/><circle cx="950" cy="150" r="37" fill="#fff"/><circle cx="50" cy="250" r="35.5" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><circle cx="150" cy="250" r="35.5" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><circle cx="250" cy="250" r="35.5" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><circle cx="350" cy="250" r="35.5" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><circle cx="450" cy="250" r="35.5" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><circle cx="550" cy="250" r="35.5" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><circle cx="650" cy="250" r="35.5" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><circle cx="750" cy="250" r="35.5" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><circle cx="850" cy="250" r="35.5" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><circle cx="950" cy="250" r="35.5" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/></svg></figure>
+    <div class="row">
+      <h2 id="chaze-t">Chaze Orders</h2>
+      <div><p data-t="chaze">I sell home-cooked meals in Huahine. This site, still in progress, will take the orders and never sell the same meal twice.</p><p data-t="chaze2">My favourite test sends 30 orders at the same instant for 20 meals. 20 go through, 10 are turned away.</p></div>
+      <div class="soft"><p data-t="chazeTech">TypeScript, React, Hono, PostgreSQL. Tested with Vitest.</p><p><a href="https://github.com/xbrimee/chaze-commandes" data-t="code">Code on GitHub</a></p></div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-t">
+    <h2 class="huge" id="contact-t" data-aura="midnight">Job’s not finished</h2>
+    <div class="row">
+      <p class="lead"><a href="mailto:noahtemeharo@gmail.com">noahtemeharo@gmail.com</a></p>
+      <p data-t="look">I’m looking for an internship in web or mobile development, from April&nbsp;5 to May&nbsp;21,&nbsp;2027. I speak French, and English at B2 level.</p>
+      <p class="links"><a href="https://github.com/xbrimee">GitHub</a><a href="CV_Noah_Temeharo.pdf" data-t="cv">Resume, in French</a><a href="#top" data-t="back">Back to top</a></p>
+    </div>
+  </section>
 </main>
 
-<script src="graphique.js" defer></script>
-<script>
-  // Heure et date de Tahiti, comme sur un vrai ticket
-  const fmtH = new Intl.DateTimeFormat("fr-FR", { timeZone: "Pacific/Tahiti", hour: "2-digit", minute: "2-digit" });
-  const fmtD = new Intl.DateTimeFormat("fr-FR", { timeZone: "Pacific/Tahiti", day: "2-digit", month: "2-digit", year: "numeric" });
-  const maj = () => {
-    const n = new Date();
-    document.querySelectorAll("[data-heure]").forEach((e) => (e.textContent = "Tahiti " + fmtH.format(n)));
-    document.querySelectorAll("[data-date]").forEach((e) => (e.textContent = fmtD.format(n) + " " + fmtH.format(n)));
-  };
-  maj(); setInterval(maj, 15000);
+<canvas aria-hidden="true"></canvas>
+<!-- Still ripples, for the reflections on the black water. -->
+<svg class="defs" aria-hidden="true"><filter id="water" x="-2%" width="104%"><feTurbulence type="fractalNoise" baseFrequency=".003 .07" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="26" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="1.6 .6"/></filter><filter id="water-wide" x="-6%" width="112%"><feTurbulence type="fractalNoise" baseFrequency=".002 .05" numOctaves="3" seed="9"/><feDisplacementMap in="SourceGraphic" scale="90" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="4 1.4"/></filter></svg>
 
-  // Code-barres tiré de l'adresse du site
-  document.querySelectorAll("[data-codebarre]").forEach((svg) => {
-    let x = 4, barres = "";
-    for (const c of "xbrimee.github.io") {
-      const n = c.charCodeAt(0);
-      for (let b = 0; b < 7; b++) {
-        const w = (n >> b) & 1 ? 2.6 : 1.1;
-        if (b % 2 === 0) barres += `<rect x="${x.toFixed(1)}" y="0" width="${w}" height="54"/>`;
-        x += w + 0.9;
-      }
-    }
-    svg.setAttribute("viewBox", `0 0 ${(x + 4).toFixed(0)} 54`);
-    svg.innerHTML = barres;
-  });
-</script>
+<dialog aria-label="Screenshot" data-label="shot"><img alt=""><button type="button" autofocus data-t="close">Close</button></dialog>
+
+<script type="module" src="page.js"></script>
 </body>
 </html>
