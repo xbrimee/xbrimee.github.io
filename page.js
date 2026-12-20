@@ -31,7 +31,7 @@ let choice = store.get("motion");
 const moving = () => (choice ? choice === "on" : !reduce.matches);
 
 const aura = createAura(canvas);
-const music = createMusic((s) => { root.dataset.sound = s; label(); });
+const music = createMusic(document.querySelector(".passage"), (s) => { root.dataset.sound = s; label(); });
 let W = 0, H = 0, quality = 1, frame = 0, last = 0, colours = LIGHT.midnight, src = null, current = null;
 let pointer = null, push = [0, 0], scrolled = scrollY, shift = 0, slow = [];
 
@@ -106,6 +106,8 @@ function still() { // no motion: one finished picture
 }
 function loop(t) {
   frame = 0;
+  // While the song is on its way, the light leaves room for it.
+  if (music.busy && t - last < 45) return void (frame = requestAnimationFrame(loop));
   const raw = (t - last) / 1000, dt = Math.min(.033, raw);
   last = t;
   shift = (scrollY - scrolled) / H * .72; scrolled = scrollY;
@@ -200,11 +202,11 @@ const line = (now, width, pull, rest) => {
 function sing(t) {
   // Silent, the string still trembles now and then, so that someone thinks of touching it.
   const rest = Math.max(0, Math.sin(t / 1000 * Math.PI * 2 / 5.6)) ** 12 * 3.2;
-  thread.setAttribute("d", line(music.string(33), 64, 26, (i) => rest * Math.sin(i * .8 + t / 60)));
-  if (opened) surface.setAttribute("d", line(music.string(161), 1000, 30, () => 0));
+  thread.setAttribute("d", line(music.string(33), 64, 26, (i) => (music.on ? 1.5 + beat.bass * 5 + beat.mid * 2 : rest) * Math.sin(i * .8 + t / 60)));
+  if (opened) surface.setAttribute("d", line(music.string(161), 1000, 30, (i) => (music.on ? 1 + beat.bass * 7 : 0) * Math.sin(i * .9 + t / 45)));
 }
 for (const b of [play, opener]) for (const e of ["pointerenter", "focus"]) b.addEventListener(e, () => music.warm().catch(() => {}));
-if (!navigator.connection?.saveData) setTimeout(() => music.warm().catch(() => {}), 2500);
+if (!navigator.connection?.saveData) setTimeout(() => music.warm().catch(() => {}), 900);
 play.addEventListener("click", () => music.toggle());
 
 document.querySelector("[data-whole]").addEventListener("click", () => { music.stop(); });

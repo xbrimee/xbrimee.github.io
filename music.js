@@ -1,15 +1,17 @@
-// Cowboys and Angels, George Michael: the official 30 second preview, streamed from Apple or Deezer.
-// No audio file is stored here. The page listens to the sound, so the light can follow.
+// Cowboys and Angels, George Michael. Nothing is stored here: the sound comes from the official previews.
+// Spotify's preview holds the passage that matters, "But that scar on your face", with 18 seconds to lead into it.
+// It plays in Spotify's own small player. If Spotify is out of reach, the preview of Apple or Deezer plays instead.
 const PREVIEW = "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3b/a1/d6/3ba1d6b9-6d6b-6c99-d760-d2489fb5da1b/mzaf_3940025218841856240.plus.aac.p.m4a";
 export const SONG = {
-  title: "Cowboys and Angels", apple: 429945677, deezer: 10392080,
+  title: "Cowboys and Angels", spotify: "6gwSzHEk9qQ5HnPOGz3zkU", apple: 429945677, deezer: 10392080,
+  passage: 141, // seconds: where Spotify's preview starts in the song, for the visitors who get the whole song
   bar: 1.405, // seconds: the song is a waltz, and the loop is cut on a whole number of bars
   light: ["2e0e02 a8481a ff9d4a ffe9cc e0813a 4a1a06", "060b22 1d3b86 6f9cf0 f0f5ff 4b74c8 0a1638"],
 };
 const LOOP = SONG.bar * 20, FADE = .5, LOUD = 1.8;
 
 // Out of reach of the analyser, a song still has its three beats: one low, two light.
-export const pulse = (seconds) => {
+const pulse = (seconds) => {
   const p = seconds / SONG.bar % 1 * 3, hit = Math.exp(-(p % 1) * 2.6);
   return p < 1 ? { bass: hit, mid: .3, high: .1 } : { bass: .1, mid: .3 + hit * .5, high: hit * .8 };
 };
@@ -17,7 +19,8 @@ export const pulse = (seconds) => {
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 class Trouble extends Error { constructor(kind) { super(kind); this.kind = kind; } }
 
-export function createMusic(onState) {
+// The spare sound. The page listens to it, so the light can follow.
+function createExcerpt(onState) {
   let context, analyser, master, loop, source, plain, state = "off", bins, wave, data, address = PREVIEW;
   const level = { bass: 0, mid: 0, high: 0 }, reach = {};
   const set = (s) => { state = s; onState(s); };
@@ -155,5 +158,79 @@ export function createMusic(onState) {
       analyser.getByteTimeDomainData(wave);
       return Array.from({ length: n }, (_, i) => (wave[Math.floor(i / n * 1100)] - 128) / 128);
     },
+  };
+}
+
+// Spotify's player, seen only while it plays.
+function createPassage(spot, onState, onFail) {
+  let door, player, state = "off", late, call = 0, started = false, at = 0, seen = 0, moved = false, again = false;
+  const set = (s) => { state = s; spot.classList.toggle("shown", s !== "off"); spot.inert = s === "off"; onState(s); };
+  spot.inert = true;
+  const warm = () => (door ??= new Promise((yes, no) => {
+    window.onSpotifyIframeApiReady = (api) => api.createController(spot.firstElementChild, { uri: `spotify:track:${SONG.spotify}`, width: "100%", height: 80, theme: "dark" }, (c) => {
+      c.addListener("ready", () => yes(player = c));
+      c.addListener("playback_update", (e) => update(e.data));
+    });
+    const s = document.createElement("script");
+    s.src = "https://open.spotify.com/embed/iframe-api/v1";
+    s.onerror = () => { s.remove(); door = undefined; no(Error("Spotify is unreachable.")); };
+    document.head.append(s);
+  }));
+  function update({ isPaused, isBuffering, position, duration }) {
+    if (state === "off") { if (!isPaused) player?.pause(); return; } // it woke up after everyone had left
+    at = position / 1000; seen = performance.now();
+    if (state === "on" && duration && position >= duration - 50) { // the end: once more
+      if (!again) { again = true; player.restart(); }
+      return;
+    }
+    if (position > 1000) again = false;
+    if (isPaused) { if (state === "on" && !isBuffering && !again) set("off"); return; } // paused in the player itself
+    if (isBuffering || position <= 0) return state === "loading" && patient(); // on its way
+    // A visitor signed in to Spotify gets the whole song: it comes in on the passage too.
+    if (duration > 60000 && !moved) { moved = true; player.seek(SONG.passage); }
+    if (state === "loading") { clearTimeout(late); started = true; set("on"); }
+  }
+  // Seven seconds without any sign of life, and the spare sound plays.
+  function patient() { clearTimeout(late); late = setTimeout(fail, 7000); }
+  async function start() {
+    const mine = ++call;
+    set("loading"); patient();
+    try { await warm(); } catch { return mine === call && fail(); }
+    if (mine !== call || state !== "loading") return;
+    patient();
+    if (started) player.resume(); else player.play();
+  }
+  function stop() { call++; clearTimeout(late); set("off"); player?.pause(); }
+  function fail() { if (state !== "loading") return; stop(); onFail(); }
+  return {
+    warm, start, stop,
+    get state() { return state; },
+    get time() { return at + (performance.now() - seen) / 1000; },
+  };
+}
+
+export function createMusic(spot, onState) {
+  let state = "off", spare = false;
+  const level = { bass: 0, mid: 0, high: 0 };
+  const set = (s) => { state = s; onState(s); };
+  const excerpt = createExcerpt((s) => spare && set(s));
+  const passage = createPassage(spot, (s) => spare || set(s), () => { spare = true; excerpt.play(); });
+  const start = () => (spare ? excerpt.play() : passage.start());
+  const stop = () => (spare ? excerpt.stop() : passage.stop());
+  return {
+    warm: () => (spare ? excerpt.warm() : passage.warm()),
+    toggle() { if (state === "on") stop(); else if (state !== "loading") start(); },
+    play() { if (state !== "on" && state !== "loading") start(); },
+    stop() { if (state === "on" || state === "loading") stop(); },
+    get on() { return state === "on"; },
+    get busy() { return state === "loading"; },
+    listen(dt) {
+      if (spare) return excerpt.listen(dt);
+      // Spotify's sound cannot be heard by the page. The light keeps the time of the song on its own.
+      const want = state === "on" ? pulse(Math.max(0, passage.time - .3 + SONG.bar)) : { bass: 0, mid: 0, high: 0 };
+      for (const k in level) level[k] += (want[k] - level[k]) * (1 - Math.exp(-dt * (want[k] > level[k] ? 22 : 3.6)));
+      return level;
+    },
+    string: (n) => (spare ? excerpt.string(n) : null),
   };
 }

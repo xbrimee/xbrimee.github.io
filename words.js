@@ -27,7 +27,7 @@ const FR = {
   chazeTech: "TypeScript, React, Hono, PostgreSQL. Testé avec Vitest.",
   chazeAlt: "Trente commandes pour vingt plats : vingt points pleins, dix points vides.",
   look: "Je cherche un stage en développement web ou mobile, du 5\u00a0avril au 21\u00a0mai\u00a02027. Je parle français, et anglais niveau B2.",
-  cv: "Mon CV", back: "Revenir en haut", close: "Fermer", shot: "Capture d’écran", song: "La chanson", whole: "Mon passage préféré, sur YouTube",
+  cv: "Mon CV", back: "Revenir en haut", close: "Fermer", shot: "Capture d’écran", song: "La chanson", whole: "La chanson entière, sur YouTube",
   play: "Écouter", pause: "Pause", loading: "Écoute…", failed: "Musique indisponible", network: "Apple ne répond pas, réessayer", output: "Aucune sortie audio, réessayer",
   animate: "Animer", freeze: "Figer",
 };

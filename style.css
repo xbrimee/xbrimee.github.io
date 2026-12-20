@@ -33,6 +33,11 @@ nav > * { white-space: nowrap; }
 [data-play] path { fill: none; stroke: #fff; stroke-width: 1.2; stroke-linejoin: round; }
 .music button { white-space: nowrap; }
 
+/* Spotify's player hangs under the music corner, and only while it plays. */
+.passage { position: fixed; z-index: 3; left: var(--edge); top: 60px; width: min(300px, 100vw - 40px); height: 80px; opacity: 0; pointer-events: none; transition: opacity .6s; }
+.passage.shown { opacity: 1; pointer-events: auto; }
+.passage iframe { display: block; border: 0; border-radius: 12px; }
+
 /* The listening room sits under the light, like the page. */
 main { transition: opacity .7s; }
 .open main { opacity: 0; }

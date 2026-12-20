@@ -8,7 +8,7 @@ Two lights, one warm and one cold, dance above black water. They are carried by 
 
 - `aura.js` solves the air and draws the silk in plain WebGL2, with no library.
 - `page.js` picks the object that glows, its colours, the water line and the scroll.
-- `music.js` streams the official 30 second preview of *Cowboys and Angels*, loops it on the bar, and listens to it.
+- `music.js` plays a passage of *Cowboys and Angels* in Spotify's own player. If Spotify is out of reach, it streams the official preview of Apple or Deezer, loops it on the bar, and listens to it.
 - `words.js` holds the French version.
 - `index.html` holds the English text, and stays readable without WebGL.
 
@@ -18,5 +18,5 @@ The site respects the system's reduced motion setting, with a button to change i
 
 ## Credits
 
-- Music: *Cowboys and Angels*, George Michael, preview provided courtesy of iTunes or Deezer
+- Music: *Cowboys and Angels*, George Michael, preview provided courtesy of Spotify, iTunes or Deezer
 - Typefaces: Special Gothic and Special Gothic Expanded One, OFL
